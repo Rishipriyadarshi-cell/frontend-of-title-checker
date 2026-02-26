@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1e2522;
+  background: #f3f5ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+code {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+}
