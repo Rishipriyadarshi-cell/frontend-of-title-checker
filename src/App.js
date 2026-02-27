@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect, useRef } from 'react';
+import { useMemo, useState, useRef } from 'react';
 import { buildVerification } from "./utils/verificationEngine";
 import ScoreRing from "./Components/ScoreRing";
 import MatchBar from "./Components/MatchBar";
@@ -37,8 +37,10 @@ export default function App() {
   const statusColor = result.status === 'Approved' ? '#00e5a0' : result.status === 'Rejected' ? '#ff3b5c' : '#4a6fa5';
 
   return (
+
+
     <div style={{
-      minHeight: '100vh', background: '#060d1f',
+      minHeight: '100vh', background: 'radial-gradient(circle at 15% 20%, #0f2a4f 0%, #081426 40%, #050b18 100%)',
       backgroundImage: 'radial-gradient(ellipse at 20% 20%, #0d1f4422 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, #1a0a2022 0%, transparent 60%)',
       fontFamily: 'Georgia, serif', color: '#c8d8f0', padding: '40px 20px',
       position: 'relative', overflow: 'hidden'
@@ -48,7 +50,7 @@ export default function App() {
       <div style={{
         position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0,
         backgroundImage: 'linear-gradient(#1a2540 1px, transparent 1px), linear-gradient(90deg, #1a2540 1px, transparent 1px)',
-        backgroundSize: '40px 40px', opacity: 0.25
+        backgroundSize: '40px 40px', opacity: 0.15
       }} />
 
       {/* Scan lines effect */}
@@ -82,7 +84,13 @@ export default function App() {
           </div>
           <h1 style={{ fontSize: 'clamp(22px, 4vw, 38px)', fontWeight: '700', color: '#e8f0ff', letterSpacing: '-0.5px', margin: '0 0 8px', lineHeight: 1.1 }}>
             Title Similarity &<br />
-            <span style={{ color: '#00e5a0' }}>Compliance Validation</span>
+            <span style={{ 
+              background: 'linear-gradient(90deg, #00e5a0, #00c8ff)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              textShadow: '0 0 25px rgba(0,229,160,0.35)'
+}}>
+             }}>Compliance Validation</span>
           </h1>
           <p style={{ color: '#4a6fa5', fontSize: '14px', fontFamily: "'Courier New', monospace", letterSpacing: '2px', margin: 0 }}>
             PRESS REGISTRAR GENERAL OF INDIA · AUTOMATED VERIFICATION ENGINE
@@ -94,7 +102,9 @@ export default function App() {
 
           {/* LEFT PANEL — Input */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div style={{ background: '#0a1225', border: '1px solid #1e3060', borderRadius: '12px', padding: '24px' }}>
+            <div style={{ background: 'rgba(10,18,37,0.6)',
+backdropFilter: 'blur(12px)',
+boxShadow: '0 0 40px rgba(0,229,160,0.05)', border: '1px solid #1e3060', borderRadius: '12px', padding: '24px' }}>
               <div style={{ fontFamily: "'Courier New', monospace", fontSize: '10px', color: '#4a6fa5', letterSpacing: '3px', marginBottom: '16px' }}>
                 01 · TITLE SUBMISSION
               </div>
@@ -138,7 +148,9 @@ export default function App() {
 
             {/* Compliance Checks */}
             {result.checks.length > 0 && (
-              <div style={{ background: '#0a1225', border: '1px solid #1e3060', borderRadius: '12px', padding: '24px' }}>
+              <div style={{ background: 'rgba(10,18,37,0.6)',
+backdropFilter: 'blur(12px)',
+boxShadow: '0 0 40px rgba(0,229,160,0.05)', border: '1px solid #1e3060', borderRadius: '12px', padding: '24px' }}>
                 <div style={{ fontFamily: "'Courier New', monospace", fontSize: '10px', color: '#4a6fa5', letterSpacing: '3px', marginBottom: '16px' }}>
                   02 · COMPLIANCE CHECKS
                 </div>
@@ -165,7 +177,10 @@ export default function App() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
             {/* Score Card */}
-            <div style={{ background: '#0a1225', border: `1px solid ${result.status !== 'Idle' ? statusColor + '33' : '#1e3060'}`, borderRadius: '12px', padding: '28px', textAlign: 'center', transition: 'border-color 0.4s' }}>
+           <div class name="card-hover">
+            <div style={{ background: 'rgba(10,18,37,0.6)',
+backdropFilter: 'blur(12px)',
+boxShadow: '0 0 40px rgba(0,229,160,0.05)', border: `1px solid ${result.status !== 'Idle' ? statusColor + '33' : '#1e3060'}`, borderRadius: '12px', padding: '28px', textAlign: 'center', transition: 'border-color 0.4s' }}>
               <div style={{ fontFamily: "'Courier New', monospace", fontSize: '10px', color: '#4a6fa5', letterSpacing: '3px', marginBottom: '20px' }}>
                 03 · VERIFICATION RESULT
               </div>
@@ -189,10 +204,13 @@ export default function App() {
                 </div>
               )}
             </div>
+            </div>
 
             {/* Similarity Matches */}
             {result.topMatches.length > 0 && (
-              <div style={{ background: '#0a1225', border: '1px solid #1e3060', borderRadius: '12px', padding: '24px' }}>
+              <div style={{ background: 'rgba(10,18,37,0.6)',
+backdropFilter: 'blur(12px)',
+boxShadow: '0 0 40px rgba(0,229,160,0.05)', border: '1px solid #1e3060', borderRadius: '12px', padding: '24px' }}>
                 <div style={{ fontFamily: "'Courier New', monospace", fontSize: '10px', color: '#4a6fa5', letterSpacing: '3px', marginBottom: '16px' }}>
                   04 · SIMILARITY MATRIX
                 </div>
@@ -212,7 +230,9 @@ export default function App() {
             )}
 
             {/* Database info */}
-            <div style={{ background: '#0a1225', border: '1px solid #1e3060', borderRadius: '12px', padding: '20px' }}>
+            <div style={{background: 'rgba(10,18,37,0.6)',
+backdropFilter: 'blur(12px)',
+boxShadow: '0 0 40px rgba(0,229,160,0.05)', border: '1px solid #1e3060', borderRadius: '12px', padding: '20px' }}>
               <div style={{ fontFamily: "'Courier New', monospace", fontSize: '10px', color: '#4a6fa5', letterSpacing: '3px', marginBottom: '14px' }}>
                 05 · SYSTEM STATUS
               </div>
